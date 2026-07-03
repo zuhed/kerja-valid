@@ -1,0 +1,715 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap');
+
+:root {
+    --bg-primary: #FDFDFD; /* Putih Gading */
+    --text-primary: #1A1A1A; /* Abu-abu Gelap */
+    --text-secondary: #0A2540; /* Biru Navy Klasik */
+    --text-muted: #5A6A7A;
+    
+    /* Elegant Accent Colors */
+    --accent-sage: #4F7942; /* Hijau Sage Lembut */
+    --accent-sage-dark: #2A4822;
+    
+    --accent-indigo: #0A2540; /* Navy */
+    --accent-yellow: #FFD700; /* Kuning Neon */
+    --accent-rose: #E11D48; /* Sophisticated red */
+    --accent-orange: #F8FAFC; /* Clean off-white panel */
+    
+    --border-thick: 1px solid rgba(10, 37, 64, 0.12); /* Clean thin border */
+    --border-thin: 1px solid rgba(10, 37, 64, 0.08);
+    
+    --shadow-brutal: 0 4px 20px rgba(0, 0, 0, 0.04); /* Soft drop shadow tipis */
+    --shadow-brutal-hover: 0 10px 30px rgba(0, 0, 0, 0.08); /* Deeper hover shadow */
+    --shadow-brutal-btn: 0 2px 8px rgba(10, 37, 64, 0.05);
+    
+    --radius-brutal: 12px; /* Soft rounded corners as requested */
+    --radius-full: 9999px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    min-height: 100vh;
+    letter-spacing: -0.01em;
+    animation: gentle-page-fade 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes gentle-page-fade {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Header Redesign: Clean, High-End Minimalist Bar */
+header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.25rem 2.5rem;
+    border-bottom: 1px solid rgba(10, 37, 64, 0.06);
+    background-color: rgba(253, 253, 253, 0.95);
+    backdrop-filter: blur(8px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    gap: 1.5rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.01);
+}
+
+/* Elegant Minimalist Search Container */
+.search-container {
+    max-width: 480px;
+    width: 100%;
+    position: relative;
+    display: flex;
+    align-items: center;
+    border: 1px solid rgba(10, 37, 64, 0.12);
+    box-shadow: 0 2px 8px rgba(10, 37, 64, 0.03);
+    border-radius: 9999px; /* Fully rounded elegant pill search */
+    background-color: #FFFFFF;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.search-container:focus-within {
+    border-color: var(--text-secondary);
+    box-shadow: 0 4px 12px rgba(10, 37, 64, 0.08);
+}
+
+.search-icon-wrapper {
+    position: absolute;
+    left: 1rem;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    pointer-events: none;
+}
+
+.search-input {
+    width: 100%;
+    padding: 0.8rem 1rem 0.8rem 2.75rem;
+    font-size: 0.95rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    font-weight: 600;
+    border: none;
+    border-radius: var(--radius-brutal);
+    outline: none;
+    background-color: transparent;
+    color: var(--text-primary);
+}
+
+.search-input::placeholder {
+    color: #64748B;
+    font-weight: 500;
+}
+
+/* Main Area Layout */
+main {
+    padding: 3rem 2.5rem 5rem 2.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+/* State UI (Loading, No match) */
+.ui-state {
+    text-align: center;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    padding: 4rem 2rem;
+    border-radius: var(--radius-brutal);
+    background: white;
+    border: var(--border-thick);
+    box-shadow: var(--shadow-brutal);
+    margin-bottom: 2rem;
+}
+
+/* High-End Minimalist Filter Panel Styling */
+.filter-panel {
+    background-color: #F8FAFC; /* Crisp, clean panel background */
+    border-radius: 16px;
+    border: 1px solid rgba(10, 37, 64, 0.08);
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.02);
+    padding: 2.25rem; /* Generous padding for luxury feel */
+    margin-bottom: 3rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.filter-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.filter-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.filter-label {
+    font-weight: 600;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.filter-select {
+    width: 100%;
+    padding: 0.8rem 1.2rem;
+    font-size: 0.9rem;
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    color: var(--text-primary);
+    border: 1px solid rgba(10, 37, 64, 0.12);
+    border-radius: 8px;
+    background-color: white;
+    cursor: pointer;
+    outline: none;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A2540' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 1rem center;
+    background-size: 0.9rem;
+    box-shadow: 0 2px 6px rgba(10, 37, 64, 0.02);
+    transition: all 0.3s ease;
+}
+
+.filter-select:hover {
+    border-color: var(--text-secondary);
+    box-shadow: 0 4px 12px rgba(10, 37, 64, 0.06);
+}
+
+.filter-select:focus {
+    border-color: var(--text-secondary);
+    box-shadow: 0 4px 12px rgba(10, 37, 64, 0.08);
+}
+
+.btn-reset-filter {
+    background-color: transparent;
+    color: var(--text-secondary);
+    border: 1px solid rgba(10, 37, 64, 0.2);
+    padding: 0.75rem 1.5rem;
+    font-weight: 600;
+    font-size: 0.85rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    align-self: flex-end;
+}
+
+.btn-reset-filter:hover {
+    background-color: rgba(10, 37, 64, 0.05);
+    border-color: var(--text-secondary);
+}
+
+/* Statistics Chart Section */
+.chart-card {
+    background-color: white;
+    border-radius: 16px;
+    border: 1px solid rgba(10, 37, 64, 0.08);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+    padding: 2rem;
+    margin-bottom: 3rem;
+}
+
+.chart-title {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.01em;
+}
+
+/* Job Cards Grid */
+.job-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 2rem;
+}
+
+/* Premium Minimalist Job Card */
+.job-card {
+    background-color: #FFFFFF;
+    border: 1px solid rgba(10, 37, 64, 0.08);
+    border-radius: 12px; /* Smooth rounded corners as requested */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03); /* Soft drop shadow tipis as requested */
+    padding: 2rem; /* Wide workspace feel */
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); /* Elegant transition */
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+.job-card:hover {
+    transform: translateY(-3px); /* Shift up 3px as requested */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.06); /* Slightly more prominent shadow on hover */
+    border-color: rgba(10, 37, 64, 0.15);
+}
+
+/* High-End Sage Green Badge for "Tersertifikasi" */
+.badge-verified {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background-color: #EBF7EE; /* Soft Sage light tint background */
+    color: #4F7942; /* Hijau Sage Lembut */
+    border: 1px solid rgba(79, 121, 66, 0.15);
+    font-weight: 700;
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    font-size: 0.725rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.job-id {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.7rem;
+    font-weight: 600;
+    color: var(--text-muted);
+    border: 1px solid rgba(10, 37, 64, 0.06);
+    background-color: #F8FAFC;
+    padding: 0.2rem 0.6rem;
+    border-radius: 6px;
+    letter-spacing: 0.02em;
+}
+
+.job-title {
+    font-size: 1.3rem;
+    font-weight: 700;
+    line-height: 1.3;
+    margin-top: 1.25rem;
+    margin-bottom: 0.5rem;
+    color: var(--text-secondary);
+    letter-spacing: -0.015em;
+}
+
+.job-company {
+    font-weight: 600;
+    color: var(--text-muted);
+    font-size: 0.875rem;
+    margin-bottom: 1.25rem;
+}
+
+.job-salary {
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 1.25rem;
+    color: #4F7942; /* Soft Sage for professional compensation vibe */
+    background-color: #EBF7EE;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.4rem 0.8rem;
+    border-radius: 6px;
+    border: 1px solid rgba(79, 121, 66, 0.12);
+    align-self: flex-start;
+}
+
+.job-details {
+    margin-bottom: 1.75rem;
+    flex-grow: 1;
+    font-size: 0.875rem;
+    font-weight: 400;
+    color: var(--text-muted);
+    border-top: 1px solid rgba(10, 37, 64, 0.06);
+    padding-top: 1.25rem;
+    line-height: 1.6;
+}
+
+/* Elegant Modern Minimalist Apply Button */
+.apply-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    text-align: center;
+    background-color: var(--text-secondary); /* Elegant Navy */
+    color: #FFFFFF !important;
+    text-decoration: none;
+    padding: 0.85rem 1.5rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    border: none;
+    border-radius: 8px; /* Clean rounded corners */
+    box-shadow: 0 4px 12px rgba(10, 37, 64, 0.12);
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    margin-top: auto;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+}
+
+.apply-btn:hover {
+    background-color: #051627 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(10, 37, 64, 0.2);
+}
+
+/* Status Indicator */
+.loading-more {
+    text-align: center;
+    padding: 2.5rem;
+    font-weight: 800;
+    color: var(--text-primary);
+    font-size: 1rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    header { 
+        padding: 1.25rem 1.25rem; 
+        flex-direction: column; 
+        align-items: stretch; 
+        gap: 1rem; 
+    }
+    .search-container { 
+        max-width: 100%; 
+    }
+    main { 
+        padding: 2rem 1.25rem 4rem 1.25rem; 
+    }
+    .job-grid { 
+        grid-template-columns: 1fr; 
+        gap: 1.5rem; 
+    }
+}
+
+/* -----------------------------------------------------
+   ELEGANT MINIMALIST FOOTER DESIGN
+   ----------------------------------------------------- */
+.brutal-footer {
+    background-color: #F8FAFC;
+    border-top: 1px solid rgba(10, 37, 64, 0.06);
+    padding: 5rem 2.5rem 2.5rem 2.5rem;
+    margin-top: 6rem;
+    font-family: 'Inter', sans-serif;
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2.5rem;
+    padding-bottom: 4rem;
+    border-bottom: 1px solid rgba(10, 37, 64, 0.06);
+}
+
+.branding-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.footer-desc {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.footer-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background-color: #EBF7EE;
+    color: #4F7942;
+    border: 1px solid rgba(79, 121, 66, 0.12);
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    width: fit-content;
+    border-radius: 6px;
+}
+
+.links-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.column-title {
+    font-size: 0.9rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-secondary);
+    letter-spacing: 0.05em;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid rgba(10, 37, 64, 0.08);
+    width: fit-content;
+}
+
+.footer-links {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.brutal-link {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-weight: 500;
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+    display: inline-block;
+}
+
+.brutal-link:hover {
+    color: var(--text-secondary);
+    transform: translateX(4px);
+}
+
+.newsletter-col {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.newsletter-desc {
+    font-size: 0.875rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.newsletter-form {
+    width: 100%;
+}
+
+.input-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.brutal-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    font-size: 0.875rem;
+    border: 1px solid rgba(10, 37, 64, 0.12);
+    background-color: #FFFFFF;
+    font-weight: 500;
+    outline: none;
+    border-radius: 6px;
+    transition: all 0.2s ease;
+    color: var(--text-primary);
+}
+
+.brutal-input:focus {
+    border-color: var(--text-secondary);
+    box-shadow: 0 0 0 3px rgba(10, 37, 64, 0.05);
+}
+
+.brutal-btn-neon {
+    cursor: pointer;
+    background-color: var(--text-secondary);
+    color: #FFFFFF;
+    border: none;
+    padding: 0.75rem 1rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    transition: all 0.2s ease;
+    border-radius: 6px;
+    text-align: center;
+}
+
+.brutal-btn-neon:hover {
+    background-color: #051627;
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 2rem auto 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.footer-credit {
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    letter-spacing: 0.05em;
+}
+
+.footer-copyright {
+    font-size: 0.75rem;
+    font-weight: 400;
+    color: var(--text-muted);
+}
+
+@media (max-width: 900px) {
+    .footer-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .brutal-footer {
+        padding: 3.5rem 1.25rem 2rem 1.25rem;
+    }
+    .footer-container {
+        grid-template-columns: 1fr; /* Mobile 1 kolom */
+        gap: 2.5rem;
+    }
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+    .footer-credit {
+        margin-bottom: 0.5rem;
+    }
+}
+
+/* -----------------------------------------------------
+   GLITCH ANIMATION, STAGGERED LOAD, & ACCENTS
+   ----------------------------------------------------- */
+
+/* GLITCH EFFECT FOR KERJAVALID LOGO */
+.logo-glitch-container {
+    position: relative;
+    overflow: hidden;
+}
+
+.logo-minimal {
+    font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+    font-weight: 800;
+    font-size: 1.4rem;
+    letter-spacing: 0.05em;
+    color: var(--text-secondary); /* Biru Navy Klasik */
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.logo-minimal span {
+    color: var(--accent-sage); /* Hijau Sage Lembut accent */
+}
+
+/* DATA TERSERTIFIKASI - ACCENT HIJAU SAGE LEMBUT */
+.badge-certified-blue {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background-color: #EBF7EE; /* Soft Sage light tint background */
+    color: #4F7942; /* Hijau Sage Lembut */
+    border: 1px solid rgba(79, 121, 66, 0.15);
+    font-weight: 700;
+    padding: 0.35rem 0.85rem;
+    font-size: 0.725rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border-radius: 9999px;
+}
+
+/* ENTRANCE ANIMATION: STAGGERED FADE IN */
+@keyframes staggeredFadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.staggered-card {
+    opacity: 0;
+    animation: staggeredFadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* LIVE PULSING INDICATOR */
+.live-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #4F7942; /* Hijau Sage Lembut */
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background-color: rgba(79, 121, 66, 0.08);
+    padding: 0.35rem 0.75rem;
+    border-radius: 9999px;
+}
+
+.live-dot {
+    width: 8px;
+    height: 8px;
+    background-color: #22C55E; /* Vibrant Live Green */
+    border-radius: 50%;
+    display: inline-block;
+    position: relative;
+}
+
+.live-dot::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background-color: #22C55E;
+    border-radius: 50%;
+    animation: pulse-live 1.5s infinite ease-in-out;
+}
+
+@keyframes pulse-live {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(2.5);
+        opacity: 0;
+    }
+}
+

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KerjaValid - Platform Karir Bebas Scam Nasional</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Space+Grotesk:wght@500;700;800&display=swap" rel="stylesheet">
+  <!-- Link Stylesheet Neo-Brutalisme -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Wrapper Utama Aplikasi -->
+  <div class="app-container">
+    
+    <!-- HEADER UTAMA NEO-BRUTALISME -->
+    <header class="app-header">
+      <div class="brand-wrapper">
+        <div class="logo-icon">KV</div>
+        <div class="logo-glitch-container">
+          <span class="logo-glitch">KERJAVALID</span>
+        </div>
+      </div>
+      
+      <!-- Bar Pencarian Real-Time -->
+      <div class="search-wrapper">
+        <div class="search-input-group">
+          <input 
+            type="text" 
+            id="search-input" 
+            class="search-field" 
+            placeholder="Cari posisi, perusahaan, atau lokasi..." 
+            autocomplete="off"
+          >
+          <button class="search-btn" onclick="triggerSearch()">Cari</button>
+        </div>
+      </div>
+    </header>
+
+    <!-- HERO BANNER PENYELAMAT KARIR -->
+    <section class="hero-banner">
+      <span class="hero-tag">🛡️ Gerbang Perlindungan Anti-Scam Loker Nasional</span>
+      <h2 class="hero-heading">Cari Lowongan Kerja Tanpa Khawatir Penipuan</h2>
+      <p class="hero-sub">
+        KerjaValid memadukan saringan verifikasi digital otomatis harian di sisi backend Google Apps Script serta logika anti-scam di sisi frontend. Telah mendeteksi, menyortir, dan memuat 44 lowongan pekerjaan valid nasional demi melindungi pencari kerja Indonesia.
+      </p>
+    </section>
+
+    <!-- PANEL FILTER INTEGRAL -->
+    <section class="filter-card">
+      <h2 class="filter-header">🛡️ Saringan Kontrol Verifikasi</h2>
+      <div class="filter-grid-control">
+        
+        <!-- Filter Bidang Kategori -->
+        <div class="filter-item">
+          <label class="filter-lbl" for="filter-category">Bidang Pekerjaan</label>
+          <select id="filter-category" class="filter-select-element">
+            <option value="">Semua Sektor</option>
+            <option value="Teknologi & Desain">Teknologi & Desain</option>
+            <option value="Keuangan & Akuntansi">Keuangan & Akuntansi</option>
+            <option value="Pemasaran & Bisnis">Pemasaran & Bisnis</option>
+            <option value="Administrasi & Operasional">Administrasi & Operasional</option>
+          </select>
+        </div>
+
+        <!-- Filter Minimal Gaji -->
+        <div class="filter-item">
+          <label class="filter-lbl" for="filter-salary">Minimal Gaji Ekspektasi</label>
+          <select id="filter-salary" class="filter-select-element">
+            <option value="0">Semua Rentang Gaji</option>
+            <option value="4000000">≥ Rp 4.000.000</option>
+            <option value="6000000">≥ Rp 6.000.000</option>
+            <option value="8000000">≥ Rp 8.000.000</option>
+            <option value="10000000">≥ Rp 10.000.000</option>
+            <option value="15000000">≥ Rp 15.000.000</option>
+          </select>
+        </div>
+
+        <!-- Filter Saringan Anti-Scam Aktif -->
+        <div class="filter-checkbox-group active" id="checkbox-container" onclick="toggleAntiScamFilter()">
+          <div class="checkbox-custom"></div>
+          <span>Saringan Anti-Scam Aktif (Ketat)</span>
+          <input type="checkbox" id="filter-antiscam" checked style="display:none;">
+        </div>
+
+      </div>
+    </section>
+
+    <!-- CONTAINER GRID UTAMA LOWONGAN KERJA -->
+    <section id="jobs-container">
+      <!-- Kartu lowongan akan dirender di sini secara dinamis melalui app.js -->
+      <div class="loading-state">Menyinkronkan data dengan Saringan KerjaValid...</div>
+    </section>
+
+  </div>
+
+  <!-- FOOTER NEO-BRUTALISME PRESTISIUS -->
+  <footer class="brutal-footer">
+    <div class="footer-container">
+      <!-- Kolom 1: Branding & Deskripsi -->
+      <div class="footer-column branding-col">
+        <div class="footer-logo">
+          <div class="logo-box">KV</div>
+          <span class="logo-text">Kerja<span class="text-neon">Valid</span></span>
+        </div>
+        <p class="footer-desc">
+          Pionir platform karir bebas penipuan dan scam di Indonesia. Menggunakan filtrasi digital otomatis serta algoritma skrining kredibilitas harian demi keselamatan pencari kerja nasional.
+        </p>
+        <div class="footer-badge">
+          <span class="badge-icon">🛡️</span> SARINGAN ANTI-SCAM AKTIF
+        </div>
+      </div>
+
+      <!-- Kolom 2: Navigasi Cepat -->
+      <div class="footer-column links-col">
+        <h3 class="column-title">Navigasi Cepat</h3>
+        <ul class="footer-links">
+          <li><a href="#lowongan" class="brutal-link">Cari Lowongan</a></li>
+          <li><a href="#statistik" class="brutal-link">Statistik Industri</a></li>
+          <li><a href="#panduan" class="brutal-link">Panduan Edukasi Scam</a></li>
+          <li><a href="#lapor" class="brutal-link">Lapor Konten Fiktif</a></li>
+          <li><a href="#kebijakan" class="brutal-link">Kebijakan Privasi</a></li>
+        </ul>
+      </div>
+
+      <!-- Kolom 3: Newsletter Field -->
+      <div class="footer-column newsletter-col">
+        <h3 class="column-title">Dapatkan Info Valid</h3>
+        <p class="newsletter-desc">
+          Berlangganan newsletter harian kami untuk mendapatkan kurasi loker terverifikasi langsung ke inbox Anda.
+        </p>
+        <form class="newsletter-form" onsubmit="event.preventDefault(); alert('Terima kasih! Anda telah terdaftar dalam sistem proteksi harian kami.');">
+          <div class="input-wrapper">
+            <input type="email" placeholder="Masukkan email Anda..." required class="brutal-input" />
+            <button type="submit" class="brutal-btn-neon">Langganan</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Bagian Bawah: Credit & Legalitas -->
+    <div class="footer-bottom">
+      <p class="footer-credit">Designed & Built for Transparency</p>
+      <p class="footer-copyright">&copy; 2026 KerjaValid Team. Hak Cipta Dilindungi.</p>
+    </div>
+  </footer>
+
+  <!-- Script Logika Frontend -->
+  <script src="app.js"></script>
+</body>
+</html>
